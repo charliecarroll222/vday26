@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0b12;
+  color: white;
+  overflow: hidden;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+
+  background: black;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 14px;
+
+  font-weight: 600;
+  font-size: 18px;
+}
+
+#game {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  /* Split background between the two images */
+  background-image: url("maddie1.PNG"), url("maddie-vipers.PNG");
+  background-size: 50% 100%, 50% 100%;
+  background-position: left top, right top;
+  background-repeat: no-repeat, no-repeat;
+}
+
+
+#player {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 56px;
+  user-select: none;
+}
+
+.heart {
+  position: absolute;
+  top: -40px;
+  font-size: 42px;
+  user-select: none;
+  will-change: transform;
+}
+
+#controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  z-index: 9;
+  pointer-events: none; /* allow buttons only to receive events */
+}
+
+#controls button {
+  pointer-events: auto;
+  width: 80px;
+  height: 56px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.10);
+  color: white;
+  font-size: 22px;
+  backdrop-filter: blur(8px);
+}
+
+#endScreen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 20;
+}
+
+.hidden { display: none !important; }
+
+.card {
+  width: min(520px, 90vw);
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.card h1 { margin: 0 0 10px; }
+.card p { margin: 0 0 16px; font-size: 18px; }
+
+#playAgain {
+  border: none;
+  background: #ff4d7d;
+  color: white;
+  font-size: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
